@@ -4,7 +4,7 @@ No. It contains no keys, no games and no copyrighted content, and it never downl
 
 ### Are the files it writes normal NSZ files?
 
-Yes: the same format nsz writes. DBI, Tinfoil, Awoo, CyberFoil and Sphaira install them; see [Compatibility](Compatibility).
+Yes: the same format nsz writes. DBI, Tinfoil, Awoo, CyberFoil and Sphaira install them; see [Compatibility](Compatibility). The only exception is the experimental [extra compression](Compression#extra-compression-experimental), off by default: the files that use it are decompressed with NXPress before installing them.
 
 ### Can it damage my games?
 
@@ -20,7 +20,7 @@ Solid to install with DBI, Tinfoil or Awoo. In blocks when an emulator that read
 
 ### Why is a game marked Skipped?
 
-It has nothing to compress, and its row says why. The most common case is a game in sparse storage: it installs as it is.
+It has nothing to compress, and its row says why. The most common case is a game in sparse storage: it installs as it is, and only the experimental [extra compression](Compression#extra-compression-experimental) compresses it.
 
 ### Does it replace nsz?
 

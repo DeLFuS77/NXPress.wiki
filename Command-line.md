@@ -5,6 +5,7 @@ With arguments, NXPress is a command line that takes the options of nsz, so it c
 ```
 nxpress -C game.nsp                 compress to game.nsz
 nxpress -C -l 19 -t 8 -o out games  compress every NSP and XCI of a folder at level 19 into out
+nxpress -C --extra game.nsp         compress with the experimental extra compression, NXPress only
 nxpress -D game.nsz                 decompress to game.nsp (an XCZ to an XCI)
 nxpress -V game.nsz                 check a file
 nxpress -V --verify-level signature games   check only the signature of every NCA, in seconds
@@ -40,10 +41,11 @@ The options of nsz `--long`, `--keep`, `--fix-padding`, `--alwaysParseCnmt`, `--
 
 | Option | What it does |
 |---|---|
-| `--verify-level L` | What `-V` checks: `full` (the default), `signature` or `both` |
+| `--verify-level L` | What `-V` checks: `hash` (the default; `full`, its name before 1.4.0, still works), `signature` or `both`. A file whose NCA are not signed by Nintendo while nothing is damaged is told `MODIFIED`, not `FAILED`, and does not count as failed |
 | `--no-cache` | With `-V`, check again the files already checked too |
 | `--dat FILE` | With `-V`, tell whether each file is a dump the DAT lists |
 | `--low-priority` | Work at low priority, so the computer stays responsive |
+| `--extra`, `--sparse`, `--archive` | The experimental [extra compression](Compression#extra-compression-experimental), which only NXPress reads: games in sparse storage (NCZSECT2) and the LZ4 blocks of Nintendo (NCZSECT3), or one half each |
 | `--recursive` | Take the files in the folders inside the folders given too |
 | `--watch` | Keep looking at the folders given and work on each new file |
 | `--estimate`, `--levels` | The size and the time a compression would give, also at several levels |
@@ -54,6 +56,6 @@ The options of nsz `--long`, `--keep`, `--fix-padding`, `--alwaysParseCnmt`, `--
 | `--fat32` | Split for FAT32, or join the parts back |
 | `--rename TEMPLATE`, `--keep-named` | Rename by what the files hold, leaving the ones that have their title ID already |
 | `--split` | A SuperNSP into one file per title |
-| `--pack FILE`, `--pack-one`, `--pack-games`, `--pack-name T` | Combine into one file with everything, or into a SuperNSP per game, named by a template |
+| `--pack FILE`, `--pack-one`, `--pack-games`, `--pack-name T` | Combine into one file with everything, or into a SuperNSP per game, named by a template. Given a folder of one game, or of games each in a folder of its own, each pack goes next to its folder, not inside it (see [Combine](Tour-of-the-window#combine)) |
 
 The fields of the templates are in [Tour of the window › Rename](Tour-of-the-window#rename).

@@ -28,6 +28,17 @@ Three tools help to choose, and none of them writes anything:
 
 A new file never takes the place of an original or of another file of the same work, and a power cut does not lose a game: the new file is on the disk before it takes its name and before an original is deleted.
 
+### Extra compression (experimental)
+
+**Extra compression, NXPress only**, under Advanced (`--extra` on the command line), compresses two things other compressors leave as they are, and gives them back byte for byte:
+
+- **Base games in sparse storage**, released cut down to go with their day-one update. The NCZ format cannot hold them, so nsz and every other compressor leave them as they are. NXPress writes them in an extension of NCZ, NCZSECT2 ([specification](https://github.com/DeLFuS77/NXPress/blob/main/docs/ncz-sparse.md)).
+- **The data Nintendo compressed with LZ4** inside many recent games and updates, which zstd can hardly shrink. NXPress keeps those blocks decompressed and makes them again, byte for byte, with the two LZ4 compressors of Nintendo when the file is decompressed: NCZSECT3 ([specification](https://github.com/DeLFuS77/NXPress/blob/main/docs/lz4-archive.md)).
+
+Each file gets what it needs, and one that needs neither stays a plain NSZ. Installers and emulators do not read the two extensions yet: **decompress such a file with NXPress before installing it**. Its row and **Details** say so. The option is off by default, and turning it on first shows what it changes. `--sparse` and `--archive` turn on one half each.
+
+In the tests, a game in sparse storage came out 6% smaller, and an update with LZ4 blocks about 6% smaller than as a plain NSZ. Decompressed with NXPress, both gave back the original byte for byte. Tested with DBI.
+
 ### Games that are skipped
 
-Some games have nothing to compress and are marked **Skipped**, with why: a game in sparse storage, which no compressor reads yet and which installs as it is; sections with an encryption NXPress does not read; NCA files with no game data; or a file compressed already, under another name.
+Some games have nothing to compress and are marked **Skipped**, with why: a game in sparse storage, which installs as it is and which only the [extra compression](#extra-compression-experimental) compresses; sections with an encryption NXPress does not read; NCA files with no game data; or a file compressed already, under another name.

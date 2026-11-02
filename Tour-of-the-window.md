@@ -3,7 +3,7 @@
   <img src="https://raw.githubusercontent.com/DeLFuS77/NXPress/main/docs/screenshots/compress-light.png" alt="Compress at work: the list of games with their covers, the bar of each file in its steps, the speed and the time left" width="880">
 </picture>
 
-The window has three parts: the menu of sections on the left, the list of files in the middle and the options of the section on the right.
+The window has three parts: the menu of sections on the left, the list of files in the middle and the options of the section on the right. The name and the version of NXPress are in the title of the window; a bar above the list shows only when a new version is out.
 
 ### The sections
 
@@ -40,7 +40,7 @@ The window has three parts: the menu of sections on the left, the list of files 
 - Below, the window shows the total, the speed of the last minute and the time left. On Windows the button of the taskbar shows the progress too.
 - **Pause** and **Cancel** stop the work. When the window is closed with files at work, NXPress asks first and removes what was half written.
 - **Turn off when done** turns the computer off once the work is done, failed files or not. When a program keeps the computer on, NXPress tells it and offers to force it.
-- When a file fails, **What to do** tells the most likely cause, with **Copy the detail**.
+- When a file fails or is modified, **What to do** tells the most likely cause, with **Copy the detail**.
 
 ### At the end
 
@@ -49,7 +49,7 @@ The window has three parts: the menu of sections on the left, the list of files 
   <img src="https://raw.githubusercontent.com/DeLFuS77/NXPress/main/docs/screenshots/done-light.png" alt="The card at the end of a work: the space saved and the files that saved the most" width="880">
 </picture>
 
-A card tells the space saved and the files that saved the most. **Copy report** puts the result of every file on the clipboard, to paste in an issue, and **Last report**, in Settings, shows it again later. The empty list tells what NXPress has saved since always.
+A card tells the space saved and the files that saved the most. **Copy report** puts the result of every file on the clipboard, to paste in an issue, and **Last report**, in Settings, shows it again later. Once a work has saved space, the empty list tells what NXPress has saved since always; it does not show it each time NXPress opens.
 
 ### The options of Compress
 
@@ -58,7 +58,7 @@ A card tells the space saved and the files that saved the most. **Copy report** 
 - **Made for**: Installers (solid) or Emulators and installers (in blocks); see [Compatibility](Compatibility).
 - **New files**: **Save to** (next to each file, or another folder), **Replace files already there** and **Delete originals once checked**.
 - **Automatic › Watch the folders added**: new files copied into them are worked on by themselves, until Stop is pressed.
-- **Advanced**: threads per file, files at once, **Low priority** and **Measure this PC**, which tries settings and keeps the fastest.
+- **Advanced**: threads per file, files at once, **Low priority**, **Measure this PC**, which tries settings and keeps the fastest, and the experimental **Extra compression, NXPress only** (see [Compression](Compression#extra-compression-experimental)).
 - **Estimate** tells the size and the time a compression would give, from samples, writing nothing.
 
 ### Combine
@@ -70,7 +70,8 @@ A card tells the space saved and the files that saved the most. **Copy report** 
 
 - **A SuperNSP per game**: a whole collection gets one file per game, with its updates and DLC, found by the title IDs inside the files and not by their names. **Games to combine** tells how many files each one has, and any of them can be left out.
 - **One file with everything**: all the files given in one SuperNSP, or in the XCI when there is one among them.
-- Both go next to the files or into the folder chosen, named by a template: `{name} [{id}][v{version}] ({contents})` by default, which gives `Game [0100…][v65536] (1G+1U+2D).nsp`.
+- Both go next to the files or into the folder chosen, named by a template: `{name} [{id}][v{version}] ({contents})` by default, which gives `Game [0100…][v65536] (1G+1U+2D).nsp`. Its fields are the ones of [Rename](#rename).
+- A folder dropped or chosen is combined as what it holds: its pack goes next to it, not inside it. In a collection with each game in a folder of its own (and its updates and DLC in folders inside), the SuperNSP of each game goes next to its folder. Files added one by one, or a folder with the files of several games together, keep their packs next to the files.
 
 ### Rename
 
@@ -79,7 +80,22 @@ A card tells the space saved and the files that saved the most. **Copy report** 
   <img src="https://raw.githubusercontent.com/DeLFuS77/NXPress/main/docs/screenshots/rename-light.png" alt="Rename: the new name of each file, shown before anything is renamed" width="880">
 </picture>
 
-The template takes the fields `{name}`, `{id}`, `{version}`, `{version_txt}` (1.0.5), `{type}`, `{titles}`, `{contents}` (1G+1U+2D), `{size_gb}`, `{size_mb}` and `{dlc_number}`, and the ones of Switch Library Manager too (`{TITLE_NAME}`, `{VERSION_TXT}`, `{PACKAGE_CONTENTS}`…). The list shows the new name of each file before anything is renamed. **Keep the names that already have their title ID** leaves as they are the files that have it in brackets.
+The fields of the template are in a table under it, each with what it writes and an example. Each one also works as Switch Library Manager writes it, in capitals, so its templates work as they are:
+
+| Field | In capitals | What it writes | Example |
+|---|---|---|---|
+| `{name}` | `{TITLE_NAME}` | The name of the game | Moonlit Orchard |
+| `{id}` | `{TITLE_ID}` | Its title ID | 0100A1B2C3D40000 |
+| `{version}` | `{VERSION}` | Its version number; with updates, the one of the newest | 131072 |
+| `{version_txt}` | `{VERSION_TXT}` | Its version as the game shows it | 1.0.5 |
+| `{type}` | `{TYPE}` | What it is: the game, an update or a DLC | BASE, UPD or DLC |
+| `{titles}` | | How many titles it holds | 4 |
+| `{contents}` | `{PACKAGE_CONTENTS}` | The games, updates and DLC it holds | 1G+1U+2D |
+| `{size_gb}` | `{SIZE_GB}` | Its size in GB | 2.7GB |
+| `{size_mb}` | `{SIZE_MB}` | Its size in MB | 2650MB |
+| `{dlc_number}` | `{DLC_NUMBER}` | The number of a DLC in its game; empty for other files | 1 |
+
+`{REGION}` and `{DLC_NAME}`, which Switch Library Manager takes from its list of titles, are left empty, and the extension is kept. The list shows the new name of each file before anything is renamed. **Keep the names that already have their title ID** leaves as they are the files that have it in brackets.
 
 ### Verify and Details
 
@@ -88,7 +104,7 @@ The template takes the fields `{name}`, `{id}`, `{version}`, `{version_txt}` (1.
   <img src="https://raw.githubusercontent.com/DeLFuS77/NXPress/main/docs/screenshots/details-light.png" alt="Details: each file beside its size as NSP or XCI, and what it works with" width="880">
 </picture>
 
-In **What to check**, Verify has three levels: **Whole** (every NCA by its hashes), **Signature** (the signature of Nintendo on the header of every NCA, in seconds) or **Both**. With **Compare with a DAT** (the XML of Logiqx, as No-Intro publishes them) it also tells whether each file is a dump the list has. NXPress remembers the files already checked and does not read them again while they do not change, unless **Check again files already checked** is on.
+In **What to check**, Verify has three levels: **Hash** (every NCA by its hashes), **Signature** (the signature of Nintendo on the header of every NCA, in seconds) or **Both**. A file whose data is damaged is **Failed**, in red. One whose NCA are not signed by Nintendo while nothing is damaged is **Modified**, in orange: a tool rewrote it (to take out its rights ID, for example), and it usually installs and plays. With **Both**, the hashes are checked even when the signature fails, so only damage makes a file fail. With **Compare with a DAT** (the XML of Logiqx, as No-Intro publishes them) it also tells whether each file is a dump the list has. NXPress remembers the files already checked and does not read them again while they do not change, unless **Check again files already checked** is on.
 
 Details shows each file beside its size as NSP or XCI, how it is stored and which installers and emulators it works with.
 

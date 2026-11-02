@@ -6,8 +6,9 @@ NXPress writes the NSZ and XCZ format of [nsz](https://github.com/nicoboss/nsz),
 | Solid NSZ (the default) | ✓ | ✓ | ✓ | ✓ | ✓ | Decompressed first |
 | NSZ in blocks (`-B`) | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ |
 | XCZ (always in blocks) | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ |
+| NSZ with the extra compression (NCZSECT2, NCZSECT3) | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 
-Tested with DBI. For an installer or emulator that only takes NSP or XCI, **Decompress** gives back the original, byte for byte.
+Tested with DBI. For an installer or emulator that only takes NSP or XCI, **Decompress** gives back the original, byte for byte. The same goes for a file written with the experimental [extra compression](Compression#extra-compression-experimental), which only NXPress reads for now: decompress it before installing it.
 
 **Details** tells what each file works with, and so does `nxpress -i file` on the command line.
 
