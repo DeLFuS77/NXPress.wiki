@@ -58,6 +58,16 @@ What to know:
 - DLC are not touched: install them as usual, next to the optimized game.
 - Games of several programs are not optimized yet; NXPress says so and leaves them as they are.
 
+What you lose with it:
+
+- **Official updates.** They cannot be installed over it, not even from the eShop. To move to a newer version, optimize the original game again with the new update, so keep the original game and its update.
+- **The signature of Nintendo.** The program and the metadata are made again, so sigpatches and firmware 12.0.0 or newer are needed. DBI marks them as Fake when it installs them.
+- **Going back to version 1.0 just like that.** The optimized game is already at the version of the update; to go back, install the original again.
+- **Time and room on the PC.** Optimizing takes from seconds to about a minute per game in the tests. While it works it needs room for the new file and, for an NSZ or XCZ, for the decompressed NSP too.
+- **DLC save nothing.** They stay as they are.
+
+What you do not lose: your saves, the DLC installed and the game itself. What the game reads is the same as with its update, byte for byte, and that is checked before the file gets its name.
+
 How it is made: [specification](https://github.com/DeLFuS77/NXPress/blob/main/docs/optimize-install.md).
 
 ### Games that are skipped
