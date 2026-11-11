@@ -19,3 +19,7 @@ Files with several titles (a game with its updates and DLC) compress like any ot
 ### FAT32
 
 A FAT32 microSD does not take files over 4 GiB. **FAT32** splits a file into a folder of parts with the archive bit, which is read as one file, and joins such a folder, or parts named `name.ns0`, `name.ns1`…, back into one file. On Windows NXPress sets the archive bit; on other systems it is set with Hekate (Tools, Archive bit).
+
+### Optimized for install
+
+A game optimized for install installs with NXDock or DBI, with sigpatches and firmware 12.0.0 or newer; official updates are not installed over it. Tested with DBI.

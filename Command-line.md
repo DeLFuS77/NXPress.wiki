@@ -57,5 +57,6 @@ The options of nsz `--long`, `--keep`, `--fix-padding`, `--alwaysParseCnmt`, `--
 | `--rename TEMPLATE`, `--keep-named` | Rename by what the files hold, leaving the ones that have their title ID already |
 | `--split` | A SuperNSP into one file per title |
 | `--pack FILE`, `--pack-one`, `--pack-games`, `--pack-name T` | Combine into one file with everything, or into a SuperNSP per game, named by a template. Given a folder of one game, or of games each in a folder of its own, each pack goes next to its folder, not inside it (see [Combine](Tour-of-the-window#combine)) |
+| `--optimize` | Experimental: each game given with its newest update into one NSP (an NSZ with `-C`) that takes the least room installed. Named by `--pack-name` (default `{name} [{id}][v{version}] (optimized)`). It does not go with `--rm-source`, `--watch` or `--extra` (see [Compression](Compression#optimize-for-install-experimental)) |
 
 The fields of the templates are in [Tour of the window › Rename](Tour-of-the-window#rename).

@@ -39,6 +39,27 @@ Each file gets what it needs, and one that needs neither stays a plain NSZ. Inst
 
 In the tests, a game in sparse storage came out 6% smaller, and an update with LZ4 blocks about 6% smaller than as a plain NSZ. Decompressed with NXPress, both gave back the original byte for byte. Tested with DBI.
 
+### Optimize for install (experimental)
+
+**Optimize for install**, in Compress (`--optimize` on the command line), makes a game and its update one game that takes the least room once installed:
+
+- one Application of the version of the update, with no update apart;
+- its data compressed with the LZ4 the system reads since firmware 12.0.0, block by block, keeping the smaller of Nintendo's block and the new one;
+- what the game holds twice, stored once.
+
+In the window it comes out as an NSZ (the optimized NSP with zstd over it); on the command line, as an NSP, or an NSZ with `-C`. Before it gets its name, NXPress opens it again and checks it whole.
+
+In the tests, installed, the games with their update took between 44% and 84% less room. Games with a lot of audio or video already compressed save much less. Tested with DBI.
+
+What to know:
+
+- It installs with NXDock or DBI, with sigpatches and firmware 12.0.0 or newer.
+- Official updates do not go over it. When a newer update comes, optimize the original game again with it: that is why the originals are never deleted, even with **Delete originals once checked**.
+- DLC are not touched: install them as usual, next to the optimized game.
+- Games of several programs are not optimized yet; NXPress says so and leaves them as they are.
+
+How it is made: [specification](https://github.com/DeLFuS77/NXPress/blob/main/docs/optimize-install.md).
+
 ### Games that are skipped
 
 Some games have nothing to compress and are marked **Skipped**, with why: a game in sparse storage, which installs as it is and which only the [extra compression](#extra-compression-experimental) compresses; sections with an encryption NXPress does not read; NCA files with no game data; or a file compressed already, under another name.

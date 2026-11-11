@@ -55,7 +55,7 @@ A card tells the space saved and the files that saved the most. **Copy report** 
 
 - **Saved settings**: keeps the level, the kind, the threads and the files at once under a name.
 - **Compression level**: from 1 to 19, with three buttons (Light 1–6, Medium 7–14 and Maximum 15–19) and two bars that show what is won in size and lost in speed. **Compare the levels on this computer** compresses samples of the files at each level and tells the size and the time of each one, writing nothing.
-- **Made for**: Installers (solid) or Emulators and installers (in blocks); see [Compatibility](Compatibility).
+- **Made for**: Installers (solid) or Emulators and installers (in blocks); see [Compatibility](Compatibility). Below it, the experimental **Optimize for install**: each game with its update into one NSZ that takes the least room installed (see [Compression](Compression#optimize-for-install-experimental)). Turned on, the list takes NSZ and XCZ files too.
 - **New files**: **Save to** (next to each file, or another folder), **Replace files already there** and **Delete originals once checked**.
 - **Automatic › Watch the folders added**: new files copied into them are worked on by themselves, until Stop is pressed.
 - **Advanced**: threads per file, files at once, **Low priority**, **Measure this PC**, which tries settings and keeps the fastest, and the experimental **Extra compression, NXPress only** (see [Compression](Compression#extra-compression-experimental)).

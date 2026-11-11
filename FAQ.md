@@ -33,3 +33,7 @@ No: it is one program, with no Python. On Linux the window needs GTK 3 and WebKi
 ### How do I carry NXPress on a USB stick?
 
 With the portable download for Windows, or with a folder named `settings` next to the program. See [Installation › Portable](Installation#portable).
+
+### How do I update an optimized game?
+
+With the new update and the original game: optimize them again together and install the result. Do not install the official update over the optimized game.
